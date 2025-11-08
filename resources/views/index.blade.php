@@ -7,9 +7,6 @@
 
     <title>MesaGo - Reservas</title>
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans antialiased">
@@ -142,6 +139,7 @@
                 </p>
             </div>
             </div>
+    </div>
 
 <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
 
@@ -153,9 +151,7 @@
     <x-lista-restaurantes :restaurantes="$restaurantesParaNoche" />
 
 </main>
-
-    </div>
-
+<x-modal-restaurante />
     <x-footer />
 </body>
 </html>

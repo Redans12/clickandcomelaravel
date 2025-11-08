@@ -32,6 +32,11 @@ Route::get('/', function () {
 
 })->name('index');
 
+
+Route::get('/restaurantes/{restaurante}', function (App\Models\Restaurante $restaurante) {
+    return "Estás viendo la página de: " . $restaurante->nombre;
+})->name('restaurantes.show');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
