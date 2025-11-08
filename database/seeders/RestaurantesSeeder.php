@@ -146,7 +146,7 @@ class RestaurantesSeeder extends Seeder
                 'descripcion' => 'Restaurante Terrazas Morelia, del mar a tu terraza. ',
                 'fecha_creacion' => Carbon::now()
             ],
-                                    [
+            [
                 'nombre' => 'Restaurante Salmones Morelia Suc. Río',
                 'direccion' => 'Miguel de Cervantes Saavedra 718, Ventura Puente',
                 'telefono' => '5555555555',
@@ -158,6 +158,35 @@ class RestaurantesSeeder extends Seeder
                 'incluir_en_auto_seleccion' => true,
                 'activo' => true,
                 'descripcion' => 'Restaurante Salmones Morelia Suc. Rio, mariscos frescos con recetas originales, preparados al momento. El menú consta de entradas, caldos, pastas, platos fuertes, postres, bebidas…destacando el salmón. Nos distingue un excelente servicio, lo cual nos ha permitido prevalecer 24 años en la preferencia de nuestros clientes. ',
+                'fecha_creacion' => Carbon::now()
+            ],
+            [
+                'nombre' => 'Vicente Asador Brasa',
+                'direccion' => 'Perif. Paseo de la República 58, Nueva Jacarandas',
+                'telefono' => '5555555555',
+                'imagen_url' => 'images/47820930-2.webp',
+                'tipo_comida' => 'Asador',
+                'rango_precio' => '$$',
+                'ciudad' => 'Morelia',
+                'calificacion_promedio' => 5.0,
+                'incluir_en_auto_seleccion' => true,
+                'activo' => true,
+                'descripcion' => 'Cortes de alta calidad y una gama amplia de platillos y mixología. ¡Adelante! Conoce nuestro gran sabor. ',
+                'fecha_creacion' => Carbon::now()
+            ],
+
+                        [
+                'nombre' => 'Mi Rancho Restaurant',
+                'direccion' => 'Av Francisco I. Madero Pte 867, Centro histórico de Morelia',
+                'telefono' => '5555555555',
+                'imagen_url' => 'images/76332294-1.webp',
+                'tipo_comida' => 'Mexicana',
+                'rango_precio' => '$$',
+                'ciudad' => 'Morelia',
+                'calificacion_promedio' => 5.0,
+                'incluir_en_auto_seleccion' => true,
+                'activo' => true,
+                'descripcion' => 'Céntrico restaurante decorado con artesanías que ofrece menú internacional, cortes y especialidades mexicanas. ',
                 'fecha_creacion' => Carbon::now()
             ]
 

@@ -25,9 +25,16 @@ Route::get('/', function () {
                                   ->limit(5)
                                   ->get();
 
+    $masRestaurantes = Restaurante::where('activo', true)
+                                  ->orderBy('id_restaurante', 'asc')
+                                  ->skip(10)
+                                  ->limit(5)  
+                                  ->get();
+
     return view('index', [
         'restaurantesRecomendados' => $recomendados,
-        'restaurantesParaNoche' => $paraEstaNoche
+        'restaurantesParaNoche' => $paraEstaNoche,
+        'masRestaurantes' => $masRestaurantes
     ]);
 
 })->name('index');

@@ -1,71 +1,87 @@
-<div x-data="{ open: false, restaurante: {} }"
-     x-on:open-modal.window="open = true; restaurante = $event.detail"
-     x-show="open"
-     x-transition
-     class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
+<div
+    x-data="{ open: false, restaurante: {} }"
+    x-on:open-modal.window="open = true; restaurante = $event.detail"
+    x-show="open"
+    x-transition
+    class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
 >
-    <div class="bg-white rounded-lg shadow-lg p-6 w-96">
-        <button @click="open = false" class="absolute top-2 right-3 text-gray-400 hover:text-gray-600">✕</button>
+    <div
+        class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md flex flex-col max-h-[85vh]"
+        @click.outside="open = false"
+    >
 
-        <img :src="restaurante.imagen" alt="Imagen del restaurante" class="w-full h-48 object-cover rounded-md mb-4">
+        <button
+            @click="open = false"
+            class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 transition"
+            title="Cerrar"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
 
-        <h2 class="text-2xl font-bold text-gray-800 mb-2" x-text="restaurante.nombre"></h2>
-        <p class="text-gray-600" x-text="restaurante.tipo"></p>
-        <p class="text-gray-600" x-text="restaurante.rango"></p>
-        <p class="text-gray-600 mb-2" x-text="restaurante.ciudad"></p>
+        <div class="overflow-y-auto p-6 flex-1">
+            <img
+                :src="restaurante.imagen"
+                alt="Imagen del restaurante"
+                class="w-full h-48 object-cover rounded-xl mb-4"
+            >
 
-        <!-- 🆕 Agregamos los nuevos campos -->
-        <p class="text-gray-700 font-semibold mt-2">Dirección:</p>
-        <p class="text-gray-600 mb-2" x-text="restaurante.direccion"></p>
+            <h2 class="text-2xl font-bold text-gray-800 mb-1" x-text="restaurante.nombre"></h2>
+            <p class="text-gray-600 text-sm mb-3" x-text="`${restaurante.tipo} · ${restaurante.rango} · ${restaurante.ciudad}`"></p>
 
-        <p class="text-gray-700 font-semibold mt-2">Descripción:</p>
-        <p class="text-gray-600" x-text="restaurante.descripcion"></p>
+            <p class="text-gray-700 font-semibold mt-3">Dirección:</p>
+            <p class="text-gray-600 mb-3" x-text="restaurante.direccion"></p>
+
+            <template x-if="restaurante.direccion">
+                <iframe
+                    class="w-full h-64 rounded-lg"
+                    style="border:0;"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                    :src="`https://www.google.com/maps?q=${encodeURIComponent(restaurante.direccion)}&output=embed`">
+                </iframe>
+            </template>
+
+            <p class="text-blue-700 font-semibold mt-3">Descripción:</p>
+            <p class="text-gray-600 mb-4" x-text="restaurante.descripcion"></p>
+
+            <x-horarios :horarios="['11:00 AM', '11:15 AM']" color="blue" />
+        </div>
+
+        <div class="border-t border-gray-200 p-4 bg-gray-50 rounded-b-2xl">
+            <button
+                @click="open = false"
+                class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 rounded-lg transition"
+            >
+                Cerrar
+            </button>
+        </div>
     </div>
 </div>
 
-<!-- Script para abrir/cerrar -->
-<script>
-    const modal = document.getElementById('modal-restaurante');
-    const modalTitulo = modal.querySelector('.modal-nombre');
-    const modalInfo = modal.querySelector('.modal-info');
-    const modalImg = modal.querySelector('.modal-img');
-
-    // Abrir modal con datos
-    window.addEventListener('open-modal', (e) => {
-        if (!modal) return;
-        const data = e.detail;
-        console.log('✅ Datos recibidos:', data);
-
-        // Mostrar información
-        if (data) {
-            modalTitulo.textContent = data.nombre || 'Restaurante';
-            modalInfo.textContent = `${data.tipo} · ${data.rango} · ${data.ciudad}`;
-            modalImg.src = data.imagen || '';
-        }
-
-        modal.classList.remove('hidden');
-    });
-
-    // Cerrar modal
-    document.addEventListener('click', (e) => {
-        if (
-            e.target.id === 'modal-restaurante' ||
-            e.target.id === 'cerrarModal' ||
-            e.target.id === 'cerrarModalBtn'
-        ) {
-            modal.classList.add('hidden');
-        }
-    });
-</script>
-
-
-<!-- Animación opcional -->
 <style>
 @keyframes fadeIn {
     from { opacity: 0; transform: scale(0.95); }
     to { opacity: 1; transform: scale(1); }
 }
 .animate-fadeIn {
-    animation: fadeIn 0.2s ease-out;
+    animation: fadeIn 0.25s ease-out;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #a1a1aa;
+    border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #6b7280;
+}
+::-webkit-scrollbar-track {
+    background-color: #f3f4f6;
 }
 </style>

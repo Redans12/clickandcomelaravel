@@ -146,11 +146,17 @@
     <x-secciones titulo="Recomendado para ti" />
     <x-lista-restaurantes :restaurantes="$restaurantesRecomendados" />
 
-
     <x-secciones titulo="Reservar para esta noche" href="#" :icono="true" />
     <x-lista-restaurantes :restaurantes="$restaurantesParaNoche" />
 
-</main>
+</main> <div class="w-full bg-red-500 mt-12 py-12">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <x-lista-restaurantes :restaurantes="$masRestaurantes" color="red" />
+
+    </div>
+</div>
 <x-modal-restaurante />
     <x-footer />
 </body>
