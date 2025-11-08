@@ -1,6 +1,14 @@
 <button
     type="button"
-    onclick="window.dispatchEvent(new CustomEvent('open-modal'))"
+    onclick="window.dispatchEvent(new CustomEvent('open-modal', { detail: {
+        nombre: '{{ $restaurante->nombre }}',
+        tipo: '{{ $restaurante->tipo_comida }}',
+        rango: '{{ $restaurante->rango_precio }}',
+        ciudad: '{{ $restaurante->ciudad }}',
+        direccion: '{{ $restaurante->direccion ?? 'Dirección no disponible' }}',
+        descripcion: '{{ $restaurante->descripcion ?? 'Sin descripción' }}',
+        imagen: '{{ asset($restaurante->imagen_url) }}'
+    }}))"
     title="Ver detalles"
     aria-label="Ver detalles del restaurante"
     class="p-2 rounded-full bg-white shadow hover:shadow-md transition focus:outline-none"

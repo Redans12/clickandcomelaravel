@@ -1,65 +1,63 @@
-<div
-    id="modal-restaurante"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+<div x-data="{ open: false, restaurante: {} }"
+     x-on:open-modal.window="open = true; restaurante = $event.detail"
+     x-show="open"
+     x-transition
+     class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
 >
-    <!-- Contenido del modal -->
-    <div
-        class="bg-white rounded-2xl shadow-lg p-6 w-11/12 max-w-md relative animate-fadeIn"
-    >
-        <!-- Botón para cerrar -->
-        <button
-            id="cerrarModal"
-            class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-2xl leading-none"
-        >
-            &times;
-        </button>
+    <div class="bg-white rounded-lg shadow-lg p-6 w-96">
+        <button @click="open = false" class="absolute top-2 right-3 text-gray-400 hover:text-gray-600">✕</button>
 
-        <!-- Contenido dinámico -->
-        <h2 class="text-xl font-bold mb-4 text-gray-800">Detalles del restaurante</h2>
-        <p class="text-gray-600 mb-4">
-            Aquí puedes mostrar la información del restaurante seleccionado, su descripción,
-            horarios, calificación, etc.
-        </p>
+        <img :src="restaurante.imagen" alt="Imagen del restaurante" class="w-full h-48 object-cover rounded-md mb-4">
 
-        <div class="flex justify-end">
-            <button
-                id="cerrarModalBtn"
-                class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition"
-            >
-                Cerrar
-            </button>
-        </div>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2" x-text="restaurante.nombre"></h2>
+        <p class="text-gray-600" x-text="restaurante.tipo"></p>
+        <p class="text-gray-600" x-text="restaurante.rango"></p>
+        <p class="text-gray-600 mb-2" x-text="restaurante.ciudad"></p>
+
+        <!-- 🆕 Agregamos los nuevos campos -->
+        <p class="text-gray-700 font-semibold mt-2">Dirección:</p>
+        <p class="text-gray-600 mb-2" x-text="restaurante.direccion"></p>
+
+        <p class="text-gray-700 font-semibold mt-2">Descripción:</p>
+        <p class="text-gray-600" x-text="restaurante.descripcion"></p>
     </div>
 </div>
 
 <!-- Script para abrir/cerrar -->
 <script>
-    // Abrir modal al recibir el evento global
-    window.addEventListener('open-modal', () => {
-        const modal = document.getElementById('modal-restaurante');
-        if (modal) {
-            console.log('✅ Modal abierto');
-            modal.classList.remove('hidden');
-        } else {
-            console.error('❌ No se encontró el modal');
+    const modal = document.getElementById('modal-restaurante');
+    const modalTitulo = modal.querySelector('.modal-nombre');
+    const modalInfo = modal.querySelector('.modal-info');
+    const modalImg = modal.querySelector('.modal-img');
+
+    // Abrir modal con datos
+    window.addEventListener('open-modal', (e) => {
+        if (!modal) return;
+        const data = e.detail;
+        console.log('✅ Datos recibidos:', data);
+
+        // Mostrar información
+        if (data) {
+            modalTitulo.textContent = data.nombre || 'Restaurante';
+            modalInfo.textContent = `${data.tipo} · ${data.rango} · ${data.ciudad}`;
+            modalImg.src = data.imagen || '';
         }
+
+        modal.classList.remove('hidden');
     });
 
-    // Cerrar modal al hacer clic fuera o en botón de cerrar
+    // Cerrar modal
     document.addEventListener('click', (e) => {
         if (
             e.target.id === 'modal-restaurante' ||
             e.target.id === 'cerrarModal' ||
             e.target.id === 'cerrarModalBtn'
         ) {
-            const modal = document.getElementById('modal-restaurante');
-            if (modal) {
-                console.log('❎ Modal cerrado');
-                modal.classList.add('hidden');
-            }
+            modal.classList.add('hidden');
         }
     });
 </script>
+
 
 <!-- Animación opcional -->
 <style>

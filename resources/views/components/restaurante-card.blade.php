@@ -5,8 +5,9 @@
     <div class="relative h-48 bg-cover bg-center" style="background-image: url('{{ asset($restaurante->imagen_url) }}')">
 
         <x-boton-tres-puntos :restaurante="$restaurante" />
+        <x-boton-like :restaurante="$restaurante" />
 
-        <x-boton-like />
+
     </div>
 
     <div class="p-4">

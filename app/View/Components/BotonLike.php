@@ -2,24 +2,18 @@
 
 namespace App\View\Components;
 
-use Closure;
-use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
 class BotonLike extends Component
 {
-    /**
-     * Create a new component instance.
-     */
-    public function __construct()
+    public $restaurante;
+
+    public function __construct($restaurante)
     {
-        //
+        $this->restaurante = $restaurante;
     }
 
-    /**
-     * Get the view / contents that represent the component.
-     */
-    public function render(): View|Closure|string
+    public function render()
     {
         return view('components.boton-like');
     }
