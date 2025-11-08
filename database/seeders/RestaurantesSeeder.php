@@ -70,7 +70,7 @@ class RestaurantesSeeder extends Seeder
                 'activo' => true,
                 'fecha_creacion' => Carbon::now()
               ],
-                            [
+            [
                 'nombre' => 'CUISH COCINA BOUTIQUE Morelia',
                 'direccion' => 'C. de Santiago Tapia #60, Centro',
                 'telefono' => '5555555555',
@@ -82,7 +82,73 @@ class RestaurantesSeeder extends Seeder
                 'incluir_en_auto_seleccion' => true,
                 'activo' => true,
                 'fecha_creacion' => Carbon::now()
+            ],
+            [
+                'nombre' => 'Sirloin Stockade Morelia ',
+                'direccion' => 'Plaza La Huerta, Calz. La Huerta 2555',
+                'telefono' => '1234567890',
+                'imagen_url' => 'images/dest-b9152aee0af52e543acf57d1753a6f2fb7b815d0-f3DoePv4Vs0zYAgAhzB7Mej3NI4.jpg',
+                'tipo_comida' => 'Asador',
+                'rango_precio' => '$$',
+                'ciudad' => 'Morelia',
+                'calificacion_promedio' => 5.0,
+                'incluir_en_auto_seleccion' => true,
+                'activo' => true,
+                'fecha_creacion' => Carbon::now()
+            ],
+            [
+                'nombre' => 'Restaurante Salmones Morelia Suc. Siervo',
+                'direccion' => 'Av Siervo de La Nacion s/n, Agustín Arriaga Rivera',
+                'telefono' => '5555555555',
+                'imagen_url' => 'images/dest-1a9a46a7b4700524e673b2b345c82f90bcdd3e58-deT0nbHr4gyGC8Qm6pwHwgvOIJO.jpg',
+                'tipo_comida' => 'Marisco',
+                'rango_precio' => '$$',
+                'ciudad' => 'Morelia',
+                'calificacion_promedio' => 5.0,
+                'incluir_en_auto_seleccion' => true,
+                'activo' => true,
+                'fecha_creacion' => Carbon::now()
+            ],
+            [
+                'nombre' => 'Restaurante Rústico Morelia',
+                'direccion' => 'Rey Tanganxoan 660, Félix Ireta',
+                'telefono' => '5555555555',
+                'imagen_url' => 'images/dest-a88a47e9e3add019331cf6edd968954b6901c6ae-iHja45NSWxoyHnieZp2WXDh0L8w.jpg',
+                'tipo_comida' => 'Fusión',
+                'rango_precio' => '$$',
+                'ciudad' => 'Morelia',
+                'calificacion_promedio' => 5.0,
+                'incluir_en_auto_seleccion' => true,
+                'activo' => true,
+                'fecha_creacion' => Carbon::now()
+            ],
+            [
+                'nombre' => 'Restaurante Terrazas Morelia',
+                'direccion' => 'Av. Juan Pablo ll, Plaza Terrazas #3115, Col. Santa María de Guido, Interior 7',
+                'telefono' => '5555555555',
+                'imagen_url' => 'images/dest-6553009f8761a41d10259dec3e2d5a7f28ecd258-FpfnFugVWK5LjvfSqspRK6YiLyK.jpg',
+                'tipo_comida' => 'Caribeña',
+                'rango_precio' => '$$',
+                'ciudad' => 'Morelia',
+                'calificacion_promedio' => 5.0,
+                'incluir_en_auto_seleccion' => true,
+                'activo' => true,
+                'fecha_creacion' => Carbon::now()
+            ],
+                                    [
+                'nombre' => 'Restaurante Salmones Morelia Suc. Río',
+                'direccion' => 'Miguel de Cervantes Saavedra 718, Ventura Puente',
+                'telefono' => '5555555555',
+                'imagen_url' => 'images/dest-53abe615bde95461d1b1e396b921de58a4cc5fd3-4tZp89VBOnXonFlYe0Is2oclS4v.jpg',
+                'tipo_comida' => 'Marisco',
+                'rango_precio' => '$$',
+                'ciudad' => 'Morelia',
+                'calificacion_promedio' => 5.0,
+                'incluir_en_auto_seleccion' => true,
+                'activo' => true,
+                'fecha_creacion' => Carbon::now()
             ]
+
         ]);
     }
 }

@@ -13,10 +13,23 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/', function () {
-    $restaurantes = Restaurante::where('activo', true)->get();
+
+    $paraEstaNoche = Restaurante::where('activo', true)
+                                  ->orderBy('id_restaurante', 'asc')
+                                  ->limit(5)
+                                  ->get();
+
+    $recomendados = Restaurante::where('activo', true)
+                                  ->orderBy('id_restaurante', 'asc')
+                                  ->skip(5)
+                                  ->limit(5)
+                                  ->get();
+
     return view('index', [
-        'restaurantes' => $restaurantes
+        'restaurantesRecomendados' => $recomendados,
+        'restaurantesParaNoche' => $paraEstaNoche
     ]);
+
 })->name('index');
 
 Route::middleware('auth')->group(function () {

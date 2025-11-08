@@ -143,12 +143,16 @@
             </div>
             </div>
 
-        <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-            <x-secciones titulo="Recomendado para ti" />
-            <x-lista-restaurantes :restaurantes="$restaurantes" />
-            <x-secciones titulo="Reservar para esta noche" href="#" :icono="true" />
-            <x-lista-restaurantes :restaurantes="$restaurantes" />
-        </main>
+<main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+    <x-secciones titulo="Recomendado para ti" />
+    <x-lista-restaurantes :restaurantes="$restaurantesRecomendados" />
+
+
+    <x-secciones titulo="Reservar para esta noche" href="#" :icono="true" />
+    <x-lista-restaurantes :restaurantes="$restaurantesParaNoche" />
+
+</main>
 
     </div>
 
