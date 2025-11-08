@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Restaurante;
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,7 +13,10 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/', function () {
-    return view('index');
+    $restaurantes = Restaurante::where('activo', true)->get();
+    return view('index', [
+        'restaurantes' => $restaurantes
+    ]);
 })->name('index');
 
 Route::middleware('auth')->group(function () {
